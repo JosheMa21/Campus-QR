@@ -1,5 +1,5 @@
 // Coordenadas calculadas y calibradas para el croquis del campus
-const URL_PUBLICA = 'https://claude.ai/artifact/KzAYmsSy82sZZjKpPThMgi'; // Dirección pública del proyecto (la misma que codifica el QR)
+const URL_PUBLICA = '[https://qr.mpialtd.com/r/s/d_06a9bb810ff2cae7e4e1eda1]'; // Dirección pública del proyecto (la misma que codifica el QR)
 const ORIGEN = [997, 664]; // Entrada Principal en el croquis (viewBox 1376 x 768)
 const EDIF_DE = {
     'entrada': 'entrada',
