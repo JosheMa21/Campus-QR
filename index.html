@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0a1128">
+    <title>Campus QR · Guía de trámites, horarios y mapa del ITTLA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@1,600&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-logo"><span>C</span> CAMPUS QR</div>
+        <div class="nav-links">
+            <a href="#tramites">Trámites</a>
+            <a href="#horario">Mi horario</a>
+            <a href="#mapa">Mapa</a>
+        </div>
+        <a href="#" class="btn-dark" onclick="compartirGuia(event)">Compartir guía ↗</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <p style="font-size: 0.8rem; letter-spacing: 2px; font-weight: bold; margin-bottom: 2rem; color: var(--accent-blue);">HECHO PARA ESTUDIANTES</p>
+        <h1>Tu trámite.<br><span class="serif-italic">Tu salón.</span><br>Sin vueltas.</h1>
+        <p>Encuentra el área y edificio que atiende tu trámite, consulta tu horario con tu número de control y obtén la ruta paso a paso desde la Entrada Principal.</p>
+        <div class="hero-actions" style="display: flex; gap: 1rem;">
+            <a href="#tramites" class="btn-blue">Encontrar mi trámite ↗</a>
+            <a href="#horario" style="color: white; text-decoration: none; display: flex; align-items: center; font-weight: bold; margin-left: 20px;">Ver mi horario ↓</a>
+        </div>
+
+        <div class="hero-graphics">
+            <div class="circle-pulse">
+                <div class="circle-inner">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="margin-bottom: 10px;">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    ENCUENTRA<br>TU RUTA
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trámites -->
+    <section id="tramites" class="section-container">
+        <div class="section-header">
+            <p style="color: var(--accent-blue); font-weight: bold; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 1rem;">■ EMPIEZA AQUÍ</p>
+            <h2>¿Qué necesitas<br><span class="serif-italic">resolver hoy?</span></h2>
+        </div>
+
+        <div class="tramites-layout">
+            <div>
+                <!-- Barra de búsqueda con evento onkeyup -->
+                <input type="text" id="buscador-tramites" class="search-bar" placeholder="🔍 Busca un trámite, área o edificio..." onkeyup="filtrarTramites()">
+                
+                <div class="tramites-list" id="lista-tramites">
+                    
+                    <div class="tramite-item" onclick="mostrarTramite('Inscripción y reinscripción', 'Servicios Escolares', 'Anexo (A)', 'Ventanillas de Control Escolar', ['Comprobante de pago', 'Solicitud de inscripción impresa', 'Carga académica autorizada'])">
+                        <div class="t-num">01</div>
+                        <div class="t-info">
+                            <h4>Inscripción y reinscripción</h4>
+                            <p>Servicios Escolares • Anexo (A)</p>
+                        </div>
+                    </div>
+
+                    <div class="tramite-item" onclick="mostrarTramite('Constancia de estudios', 'Servicios Escolares', 'Anexo (A)', 'Ventanilla 2 - Trámites', ['Número de control', 'Recibo de pago (si aplica)', 'Fotografía tamaño infantil (si es con foto)'])">
+                        <div class="t-num">02</div>
+                        <div class="t-info">
+                            <h4>Constancia de estudios</h4>
+                            <p>Servicios Escolares • Anexo (A)</p>
+                        </div>
+                    </div>
+
+                    <div class="tramite-item" onclick="mostrarTramite('Historial académico / Kárdex', 'Servicios Escolares', 'Anexo (A)', 'Ventanillas de Control Escolar', ['Número de control', 'Identificación oficial o credencial de estudiante'])">
+                        <div class="t-num">03</div>
+                        <div class="t-info">
+                            <h4>Historial académico / Kárdex</h4>
+                            <p>Servicios Escolares • Anexo (A)</p>
+                        </div>
+                    </div>
+
+                    <div class="tramite-item" onclick="mostrarTramite('Credencial estudiantil', 'Servicios Escolares', 'Anexo (A)', 'Planta baja - Módulo de atención', ['Número de control', 'Identificación', 'Comprobante de pago, si se solicita'])">
+                        <div class="t-num">04</div>
+                        <div class="t-info">
+                            <h4>Credencial estudiantil</h4>
+                            <p>Servicios Escolares • Anexo (A)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tramite-item" onclick="mostrarTramite('Carga de materias y horarios', 'División de Estudios Profesionales', 'Edificio B', 'Primer Piso - Coordinación de Carrera', ['Tira de materias impresa (retícula)', 'Identificación oficial'])">
+                        <div class="t-num">05</div>
+                        <div class="t-info">
+                            <h4>Carga de materias y horarios</h4>
+                            <p>División de Estudios • Edificio B</p>
+                        </div>
+                    </div>
+
+                    <div class="tramite-item" onclick="mostrarTramite('Residencias profesionales', 'División de Estudios Profesionales', 'Edificio B', 'Oficina de Residencias (Planta Alta)', ['Kárdex liberado', 'Carta de aceptación de la empresa', 'Anteproyecto aprobado por el asesor'])">
+                        <div class="t-num">06</div>
+                        <div class="t-info">
+                            <h4>Residencias profesionales</h4>
+                            <p>División de Estudios • Edificio B</p>
+                        </div>
+                    </div>
+
+                    <div class="tramite-item" onclick="mostrarTramite('Cursos y Exámenes de Inglés', 'Coordinación de Lenguas Extranjeras', 'Centro de Idiomas', 'Recepción de Idiomas', ['Boleta de calificaciones', 'Recibo de pago de nivel', 'Credencial vigente'])">
+                        <div class="t-num">07</div>
+                        <div class="t-info">
+                            <h4>Cursos y Exámenes de Inglés</h4>
+                            <p>Coordinación de Lenguas • Centro de Idiomas</p>
+                        </div>
+                    </div>
+
+                    <div class="tramite-item" onclick="mostrarTramite('Titulación y Toma de Protesta', 'Comité de Titulación', 'Edificio H', 'Oficina de Titulación - Aula Magna', ['Certificado de estudios completo', 'Liberación de Servicio y Residencia', 'Constancia de no adeudo'])">
+                        <div class="t-num">08</div>
+                        <div class="t-info">
+                            <h4>Titulación y Toma de Protesta</h4>
+                            <p>Comité de Titulación • Edificio H</p>
+                        </div>
+                    </div>
+
+                    <div class="tramite-item" onclick="mostrarTramite('Ceremonia y Fotos de Graduación', 'Comité de Graduación', 'Atrio ITTLA', 'Explanada de Celebración ITTLA', ['Toga y birrete', 'Pase de invitado familiar', 'Invitación formal'])">
+                        <div class="t-num">09</div>
+                        <div class="t-info">
+                            <h4>Ceremonia y Fotos de Graduación</h4>
+                            <p>Explanada de Graduados • Atrio ITTLA</p>
+                        </div>
+                    </div>
+
+                    <div class="tramite-item" onclick="mostrarTramite('Becas y tutorías', 'Atención estudiantil', 'Anexo (A)', 'Módulo Sur de Atención', ['Formato de solicitud', 'Comprobante de domicilio', 'Estudio socioeconómico'])">
+                        <div class="t-num">10</div>
+                        <div class="t-info">
+                            <h4>Becas y tutorías</h4>
+                            <p>Atención estudiantil • Anexo (A)</p>
+                        </div>
+                    </div>
+
+                    <div id="no-results" class="no-results">
+                        No se encontraron trámites con tu búsqueda.
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Panel Dinámico -->
+            <div class="tramite-detail-panel" id="panel-detalle">
+                <p class="td-header">SELECCIONA UNO PARA VER EL EDIFICIO Y QUÉ LLEVAR</p>
+                <div style="text-align: center; margin-top: 4rem;">
+                    <div class="circle-hash" style="margin: 0 auto; color: #cbd5e1;">📍</div>
+                    <h3 style="font-size: 2rem; margin-top: 1rem; letter-spacing: -1px;">Tu siguiente paso empieza aquí.</h3>
+                    <p style="color: #64748b; font-size: 0.9rem; margin-top: 15px;">Selecciona un trámite de la lista para ver el edificio, el área de atención y trazar tu ruta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horario -->
+    <section id="horario" class="section-container" style="border-top: 1px solid var(--border-color);">
+        <div class="section-header">
+            <p style="color: var(--accent-blue); font-weight: bold; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 1rem;">■ ¿NO SABES DÓNDE TE TOCA?</p>
+            <h2>Ingresa tu número<br><span class="serif-italic">de control.</span></h2>
+            
+            <div class="horario-input-wrapper">
+                <input type="text" id="ncontrol" placeholder="Ej. 22250003">
+                <button class="btn-blue" onclick="buscarHorario()">Ver mi horario →</button>
+            </div>
+            <!-- Mensaje de error (Oculto por defecto) -->
+            <p id="horario-error" style="color: #ef4444; font-size: 0.95rem; font-weight: 600; margin-top: 10px; display: none;">
+                ⚠️ Número de control no encontrado. Asegúrate de escribirlo correctamente.
+            </p>
+        </div>
+
+        <div id="horario-empty" class="horario-empty">
+            <div class="circle-hash">#</div>
+            <h3 style="font-size: 1.5rem;">Tu horario, a un clic.</h3>
+            <p style="color: #64748b; max-width: 400px; margin-top: 10px;">Ingresa el número <strong>22250003</strong> para ver la demostración y trazar tu ruta a cada salón.</p>
+        </div>
+
+        <!-- Resultado Horario (Oculto por defecto) -->
+        <div id="horario-result" class="horario-result">
+            <div class="student-header">
+                <p><span>#</span> 22250003</p>
+                <h3>JOSE EMMANUEL DELGADO RODRIGUEZ</h3>
+                <p>ING. TEC INF Y COM • Periodo AGO-DIC/2026 • 23.00 créditos</p>
+            </div>
+
+            <div class="grid-horario">
+                <!-- Lunes -->
+                <div class="col-dia">
+                    <div class="dia-header"><span>Lunes</span> <span style="color: #94a3b8; font-weight: normal;">2 clases</span></div>
+                    <div class="clase-card">
+                        <div class="clase-time">🕒 09:00-11:00</div>
+                        <div class="clase-title">REDES DE COMPU</div>
+                        <div class="clase-prof">MARÍA DEL CONSUELO PUENTE</div>
+                        <button onclick="trazarRuta('edif-b', 'Aula B 102 - Edificio B')" class="clase-loc" style="width:100%; text-align:left; border:none;">
+                            Edificio B <small>📍 Aula B 102 • Trazar ruta ↗</small>
+                        </button>
+                    </div>
+                    <div class="clase-card">
+                        <div class="clase-time">🕒 13:00-15:00</div>
+                        <div class="clase-title">NEG ELECTRO II</div>
+                        <div class="clase-prof">GEORGINA MORENO GONZÁLEZ</div>
+                        <button onclick="trazarRuta('edif-h', 'Aula H 02 - Edificio H')" class="clase-loc" style="width:100%; text-align:left; border:none;">
+                            Edificio H <small>📍 Aula H 02 • Trazar ruta ↗</small>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Martes -->
+                <div class="col-dia">
+                    <div class="dia-header"><span>Martes</span> <span style="color: #94a3b8; font-weight: normal;">2 clases</span></div>
+                    <div class="clase-card">
+                        <div class="clase-time">🕒 07:00-09:00</div>
+                        <div class="clase-title">DESA DE EMPRE</div>
+                        <div class="clase-prof">ILIANA GABRIELA LAGUNA</div>
+                        <button onclick="trazarRuta('edif-h', 'Aula H 03 - Edificio H')" class="clase-loc" style="width:100%; text-align:left; border:none;">
+                            Edificio H <small>📍 Aula H 03 • Trazar ruta ↗</small>
+                        </button>
+                    </div>
+                    <div class="clase-card">
+                        <div class="clase-time">🕒 11:00-13:00</div>
+                        <div class="clase-title">INGLÉS TÉCNICO V</div>
+                        <div class="clase-prof">CENTRO DE IDIOMAS</div>
+                        <button onclick="trazarRuta('idiomas', 'Lab Audio 1 - Centro de Idiomas')" class="clase-loc" style="width:100%; text-align:left; border:none;">
+                            Centro de Idiomas <small>📍 Lab Audio 1 • Trazar ruta ↗</small>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Miércoles -->
+                <div class="col-dia">
+                    <div class="dia-header"><span>Miércoles</span> <span style="color: #94a3b8; font-weight: normal;">2 clases</span></div>
+                    <div class="clase-card">
+                        <div class="clase-time">🕒 09:00-11:00</div>
+                        <div class="clase-title">FUND CIB</div>
+                        <div class="clase-prof">JOSÉ ANTONIO NAVARRETE</div>
+                        <button onclick="trazarRuta('edif-h', 'Aula H 04 - Edificio H')" class="clase-loc" style="width:100%; text-align:left; border:none;">
+                            Edificio H <small>📍 Aula H 04 • Trazar ruta ↗</small>
+                        </button>
+                    </div>
+                    <div class="clase-card">
+                        <div class="clase-time">🕒 13:00-15:00</div>
+                        <div class="clase-title">INTERA HUMA COMPU</div>
+                        <div class="clase-prof">MARÍA DEL CARMEN CRUZ</div>
+                        <button onclick="trazarRuta('anexo-a-norte', 'Sala Cómputo - Anexo (A)')" class="clase-loc" style="width:100%; text-align:left; border:none;">
+                            Anexo (A) <small>📍 Sala Cómputo • Trazar ruta ↗</small>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Jueves -->
+                <div class="col-dia">
+                    <div class="dia-header"><span>Jueves</span> <span style="color: #94a3b8; font-weight: normal;">2 clases</span></div>
+                    <div class="clase-card">
+                        <div class="clase-time">🕒 07:00-09:00</div>
+                        <div class="clase-title">DESA DE EMPRE</div>
+                        <div class="clase-prof">ILIANA GABRIELA LAGUNA</div>
+                        <button onclick="trazarRuta('edif-b', 'Aula B 205 - Edificio B')" class="clase-loc" style="width:100%; text-align:left; border:none;">
+                            Edificio B <small>📍 Aula B 205 • Trazar ruta ↗</small>
+                        </button>
+                    </div>
+                    <div class="clase-card">
+                        <div class="clase-time">🕒 11:00-13:00</div>
+                        <div class="clase-title">INTERA HUMA COMPU</div>
+                        <div class="clase-prof">MARÍA DEL CARMEN CRUZ</div>
+                        <button onclick="trazarRuta('edif-b', 'Aula B 104 - Edificio B')" class="clase-loc" style="width:100%; text-align:left; border:none;">
+                            Edificio B <small>📍 Aula B 104 • Trazar ruta ↗</small>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Viernes -->
+                <div class="col-dia">
+                    <div class="dia-header"><span>Viernes</span> <span style="color: #94a3b8; font-weight: normal;">2 clases</span></div>
+                    <div class="clase-card">
+                        <div class="clase-time">🕒 08:00-10:00</div>
+                        <div class="clase-title">INGLÉS CONVERSACIONAL</div>
+                        <div class="clase-prof">CENTRO DE IDIOMAS</div>
+                        <button onclick="trazarRuta('idiomas', 'Aula Idiomas 2 - Centro de Idiomas')" class="clase-loc" style="width:100%; text-align:left; border:none;">
+                            Centro de Idiomas <small>📍 Aula Idiomas 2 • Trazar ruta ↗</small>
+                        </button>
+                    </div>
+                    <div class="clase-card">
+                        <div class="clase-time">🕒 12:00-13:00</div>
+                        <div class="clase-title">TUTORÍA GRUPAL</div>
+                        <div class="clase-prof">COORDINACIÓN DE CARRERA</div>
+                        <button onclick="trazarRuta('anexo-a-sur', 'Cubículo 3 - Anexo (A) Sur')" class="clase-loc" style="width:100%; text-align:left; border:none;">
+                            Anexo (A) Sur <small>📍 Cubículo 3 • Trazar ruta ↗</small>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <p style="color: #64748b; font-size: 0.85rem; margin-top: 15px;">Al dar clic en cualquier salón o materia, la pantalla se dirigirá al mapa y trazará la ruta desde la entrada.</p>
+        </div>
+    </section>
+
+    <!-- MAPA BASADO EXACTAMENTE EN EL DIBUJO -->
+    <section id="mapa" class="section-container" style="border-top: 1px solid var(--border-color);">
+        <div class="section-header">
+            <p style="color: var(--accent-blue); font-weight: bold; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 0.8rem;">■ CROQUIS OFICIAL DEL CAMPUS</p>
+            <h2>El campus,<br><span class="serif-italic">en un mapa interactivo.</span></h2>
+            <p style="color: #64748b; margin-top: 0.8rem; font-size: 1.05rem;">Haz clic sobre cualquier salón, trámite o edificio para trazar automáticamente la ruta a pie desde la <strong>Entrada Principal</strong>.</p>
+        </div>
+        
+        <div class="mapa-section-wrap">
+            <!-- Croquis actualizado -->
+            <div class="campus-blueprint" id="croquis-container">
+                <div class="fs-bar"><strong id="fs-title">Mapa del campus</strong><span class="fs-actions"><button type="button" onclick="limpiarRuta()">Limpiar ruta</button><button type="button" class="fs-close" onclick="alternarPantallaCompleta(false)">✕ Cerrar</button></span></div>
+                <div class="map-actions"><button type="button" class="btn-blue" id="btn-full" aria-pressed="false" onclick="alternarPantallaCompleta(true)">⛶ Ampliar mapa</button></div>
+                <!-- Aviso de ruta activa -->
+                <div id="route-banner" class="route-banner">
+                    <span>🚶‍♂️ Mostrando ruta desde <strong>Entrada Principal</strong></span>
+                    <button onclick="limpiarRuta()" style="background:none; border:none; color:#f87171; cursor:pointer; font-weight:bold; margin-left:6px;">✕ Limpiar</button>
+                </div>
+
+                <div class="map-viewport" id="map-viewport">
+                    <svg id="croquis-svg" viewBox="0 0 1376 768" role="img" aria-label="Croquis del campus">
+                        <defs>
+                            <g id="tree"><circle r="12" fill="#4E9B50"/><circle cx="-3" cy="-3" r="8" fill="#63B063"/><circle cx="-5" cy="-5" r="3.5" fill="#7DC77A" opacity=".8"/></g>
+                            <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.4" flood-color="#0B2748" flood-opacity=".28"/></filter>
+                        </defs>
+                        <rect width="1376" height="768" fill="#F6F5EF"/>
+                        <rect x="10" y="10" width="1356" height="748" rx="6" fill="none" stroke="#C9C6B8" stroke-width="1.5"/>
+                        <rect x="83" y="218" width="392" height="152" rx="28" fill="#A9D39A" stroke="#8DBF7F" stroke-width="1"/>
+                        <rect x="95" y="372" width="155" height="118" rx="26" fill="#A9D39A" stroke="#8DBF7F" stroke-width="1"/>
+                        <rect x="400" y="305" width="170" height="108" rx="22" fill="#A9D39A" stroke="#8DBF7F" stroke-width="1"/>
+                        <rect x="520" y="224" width="100" height="56" rx="18" fill="#A9D39A" stroke="#8DBF7F" stroke-width="1"/>
+                        <rect x="590" y="330" width="56" height="86" rx="16" fill="#A9D39A" stroke="#8DBF7F" stroke-width="1"/>
+                        <rect x="712" y="148" width="56" height="56" rx="28" fill="#A9D39A" stroke="#8DBF7F" stroke-width="1"/>
+                        <rect x="880" y="243" width="76" height="88" rx="14" fill="#A9D39A" stroke="#8DBF7F" stroke-width="1"/>
+                        <rect x="927" y="357" width="78" height="72" rx="14" fill="#A9D39A" stroke="#8DBF7F" stroke-width="1"/>
+                        <rect x="1030" y="315" width="186" height="154" rx="40" fill="#A9D39A" stroke="#8DBF7F" stroke-width="1"/>
+                        <rect x="510" y="490" width="252" height="176" rx="50" fill="#A9D39A" stroke="#8DBF7F" stroke-width="1"/>
+                        <rect x="1150" y="608" width="66" height="66" rx="26" fill="#A9D39A" stroke="#8DBF7F" stroke-width="1"/>
+                        <rect x="660" y="235" width="40" height="66" rx="10" fill="#A9D39A" stroke="#8DBF7F" stroke-width="1"/>
+                        <polygon points="697,232 760,232 760,300 748,352 722,352 705,290" fill="#D9D3C3" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+                        <polygon points="285,382 400,382 400,525 285,525" fill="#D9D3C3" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+                        <rect x="566" y="295" width="18" height="176" rx="3" fill="#D9D3C3" stroke="#fff" stroke-width="3"/>
+                        <rect x="745" y="437" width="270" height="170" rx="6" fill="#D9D3C3" stroke="#fff" stroke-width="3"/>
+                        <polygon points="890,560 1150,560 1150,670 890,672" fill="#D9D3C3" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+                        <rect x="1090" y="616" width="36" height="36" rx="10" fill="#A9D39A" stroke="#8DBF7F" stroke-width="1"/>
+                        <rect x="845" y="352" width="16" height="86" fill="#D9D3C3"/>
+                        <rect x="340" y="240" width="97" height="115" rx="3" fill="#6DB36A" stroke="#fff" stroke-width="2"/>
+                        <g fill="none" stroke="#fff" stroke-width="1.6"><line x1="340" y1="297" x2="437" y2="297"/><circle cx="388" cy="297" r="15"/><rect x="366" y="240" width="45" height="20"/><rect x="366" y="335" width="45" height="20"/></g>
+                        <circle cx="388" cy="297" r="2.2" fill="#fff"/>
+                        <polyline points="830,68 866,68 866,240 880,396" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="806,100 806,112 866,112" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="866,112 750,112 706,150 706,226" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="648,134 648,162" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="648,196 648,245" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="648,278 652,312" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="658,358 662,420 668,467 687,470" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="648,215 706,215" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="826,155 932,155" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="838,255 866,255" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="866,236 1058,240" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="970,276 970,347" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="970,296 1120,296" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="1070,281 1070,296" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="698,352 1020,347" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="1020,347 1020,430 1012,515 1038,515" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="1020,352 1048,352" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="903,384 903,396" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="903,425 903,437" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="326,362 330,372 400,385 470,330 500,300 640,292" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="512,292 560,292" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="270,451 270,540 440,540" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="181,495 270,493" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="440,540 440,508" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="440,540 505,482 650,482 700,520 760,600 790,625 880,640 890,668" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="651,445 664,445" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="830,68 866,68 866,240 880,396" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="806,100 806,112 866,112" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="866,112 750,112 706,150 706,226" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="648,134 648,162" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="648,196 648,245" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="648,278 652,312" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="658,358 662,420 668,467 687,470" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="648,215 706,215" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="826,155 932,155" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="838,255 866,255" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="866,236 1058,240" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="970,276 970,347" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="970,296 1120,296" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="1070,281 1070,296" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="698,352 1020,347" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="1020,347 1020,430 1012,515 1038,515" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="1020,352 1048,352" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="903,384 903,396" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="903,425 903,437" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="326,362 330,372 400,385 470,330 500,300 640,292" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="512,292 560,292" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="270,451 270,540 440,540" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="181,495 270,493" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="440,540 440,508" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="440,540 505,482 650,482 700,520 760,600 790,625 880,640 890,668" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="651,445 664,445" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="997,664 1026,642" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 1070,664 1092,642 1096,606" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 1088,664 1136,614" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 896,664 876,644 798,630 772,604 770,598 770,458 748,436 748,408 664,408 658,414" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 896,664 876,644 802,632 772,604 770,458 748,436 748,356 706,356" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 896,664 876,644 802,632 772,604 770,458 748,436 748,408 668,408 668,472 660,482 498,482 488,490" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 896,664 876,644 802,632 772,604 770,458 748,436 748,408 668,408 668,472 660,482 508,482 486,514 462,514 432,536 278,536 276,510 264,498 190,498" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 896,664 876,644 802,632 772,604 770,458 748,436 748,408 668,408 668,472 660,482 508,482 486,514 462,514 432,536 384,536 384,524 316,456" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 896,664 876,644 802,632 772,604 770,458 748,436 748,408 668,408 668,472 660,482 508,482 486,514 462,514 432,536 400,536 400,436 330,366" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 896,664 876,644 802,632 772,604 770,570 746,546" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 896,664 876,644 802,632 778,606" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 886,606" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 918,640 914,512 888,486 888,460 860,434 860,356 872,344 872,130 836,106" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 918,640 914,512 888,486 888,460 860,434 860,356 872,344 872,130 860,118 738,116 704,146 670,138" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 918,640 914,512 888,486 888,460 860,434 860,356 872,344 872,130 860,118 746,116 712,150 712,198 700,210 654,204" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 918,640 914,512 888,486 888,460 860,434 860,356 872,344 872,130 860,118 746,116 712,150 712,198 700,210 666,210 654,236" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 918,640 914,512 888,486 888,460 860,434 860,356 872,344 872,162 924,160" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 918,640 914,512 888,486 888,460 860,434 860,356 872,344 872,172 860,160 834,160" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 918,640 914,512 888,486 888,460 860,434 860,356 872,344 872,270 862,260 846,260" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 918,640 914,512 888,486 888,460 860,434 860,418 838,402" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 984,664 980,660 966,660 964,658 936,658 918,640 918,556 914,552 914,512 888,486 888,460 884,456 780,456 760,436 760,356 750,346 750,344 706,300 704,302 660,302 658,304 652,304 646,298 520,298" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 986,642" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 992,554" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 996,454 1016,434 1016,354 926,352" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 996,454 1016,434 1016,354 986,352 976,342 976,284" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 996,454 1016,434 1016,354 986,352 976,342 976,304 1040,302 1058,290" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 996,454 1016,434 1016,354 986,352 976,342 976,304 1112,300" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 996,454 1026,422 1026,360 1040,358" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 996,460 992,456 972,456 954,438 944,438 942,434" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 996,594 1032,560" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 1026,642" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 1070,664 1092,642 1096,606" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 1088,664 1136,614" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 896,664 876,644 798,630 772,604 770,598 770,458 748,436 748,408 664,408 658,414" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 896,664 876,644 802,632 772,604 770,458 748,436 748,356 706,356" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 896,664 876,644 802,632 772,604 770,458 748,436 748,408 668,408 668,472 660,482 498,482 488,490" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 896,664 876,644 802,632 772,604 770,458 748,436 748,408 668,408 668,472 660,482 508,482 486,514 462,514 432,536 278,536 276,510 264,498 190,498" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 896,664 876,644 802,632 772,604 770,458 748,436 748,408 668,408 668,472 660,482 508,482 486,514 462,514 432,536 384,536 384,524 316,456" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 896,664 876,644 802,632 772,604 770,458 748,436 748,408 668,408 668,472 660,482 508,482 486,514 462,514 432,536 400,536 400,436 330,366" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 896,664 876,644 802,632 772,604 770,570 746,546" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 896,664 876,644 802,632 778,606" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 886,606" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 918,640 914,512 888,486 888,460 860,434 860,356 872,344 872,130 836,106" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 918,640 914,512 888,486 888,460 860,434 860,356 872,344 872,130 860,118 738,116 704,146 670,138" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 918,640 914,512 888,486 888,460 860,434 860,356 872,344 872,130 860,118 746,116 712,150 712,198 700,210 654,204" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 918,640 914,512 888,486 888,460 860,434 860,356 872,344 872,130 860,118 746,116 712,150 712,198 700,210 666,210 654,236" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 918,640 914,512 888,486 888,460 860,434 860,356 872,344 872,162 924,160" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 918,640 914,512 888,486 888,460 860,434 860,356 872,344 872,172 860,160 834,160" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 918,640 914,512 888,486 888,460 860,434 860,356 872,344 872,270 862,260 846,260" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 936,658 918,640 914,512 888,486 888,460 860,434 860,418 838,402" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 984,664 980,660 966,660 964,658 936,658 918,640 918,556 914,552 914,512 888,486 888,460 884,456 780,456 760,436 760,356 750,346 750,344 706,300 704,302 660,302 658,304 652,304 646,298 520,298" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 986,642" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 992,554" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 996,454 1016,434 1016,354 926,352" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 996,454 1016,434 1016,354 986,352 976,342 976,284" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 996,454 1016,434 1016,354 986,352 976,342 976,304 1040,302 1058,290" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 996,454 1016,434 1016,354 986,352 976,342 976,304 1112,300" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 996,454 1026,422 1026,360 1040,358" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 996,460 992,456 972,456 954,438 944,438 942,434" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="997,664 996,594 1032,560" fill="none" stroke="#D9D3C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><use href="#tree" transform="translate(115,388) scale(1)"/><use href="#tree" transform="translate(140,400) scale(1.05)"/><use href="#tree" transform="translate(120,413) scale(0.95)"/><use href="#tree" transform="translate(547,245) scale(1)"/><use href="#tree" transform="translate(601,387) scale(0.9)"/><use href="#tree" transform="translate(731,178) scale(1)"/><use href="#tree" transform="translate(746,192) scale(0.85)"/><use href="#tree" transform="translate(1195,330) scale(1)"/><use href="#tree" transform="translate(1187,360) scale(1)"/><use href="#tree" transform="translate(1190,405) scale(1.2)"/><use href="#tree" transform="translate(1170,432) scale(0.9)"/><use href="#tree" transform="translate(1197,440) scale(1)"/><use href="#tree" transform="translate(548,530) scale(1.25)"/><use href="#tree" transform="translate(567,556) scale(0.95)"/><use href="#tree" transform="translate(560,590) scale(1.25)"/><use href="#tree" transform="translate(590,602) scale(1.05)"/><use href="#tree" transform="translate(1190,630) scale(1.1)"/><use href="#tree" transform="translate(1105,634) scale(0.7)"/>
+                        <g filter="url(#sh)">
+                            <g class="map-building" id="b-campo" data-k="campo" tabindex="0" role="button" aria-label="Campo deportivo"><rect class="shape" x="92" y="235" width="231" height="127" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="207.5" y="298" font-size="32" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">Campo</text></g>
+                            <g class="map-building" id="b-E" data-k="E" tabindex="0" role="button" aria-label="Edificio E"><rect class="shape" x="782" y="37" width="48" height="63" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="806.0" y="69.5" font-size="30" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">E</text></g>
+                            <g class="map-building" id="b-Y" data-k="Y" tabindex="0" role="button" aria-label="Edificio Y"><rect class="shape" x="619" y="95" width="43" height="39" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="640.5" y="115.5" font-size="22" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">Y</text></g>
+                            <g class="map-building" id="b-W" data-k="W" tabindex="0" role="button" aria-label="Edificio W"><rect class="shape" x="625" y="162" width="43" height="34" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="646.5" y="180.0" font-size="22" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">W</text></g>
+                            <g class="map-building" id="b-G" data-k="G" tabindex="0" role="button" aria-label="Edificio G"><rect class="shape" x="782" y="123" width="44" height="77" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="804.0" y="162.5" font-size="32" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">G</text></g>
+                            <g class="map-building" id="b-P" data-k="P" tabindex="0" role="button" aria-label="Edificio P"><rect class="shape" x="932" y="124" width="70" height="61" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="967.0" y="155.5" font-size="32" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">P</text></g>
+                            <g class="map-building" id="b-N" data-k="N" tabindex="0" role="button" aria-label="Edificio N"><rect class="shape" x="457" y="230" width="55" height="65" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="484.5" y="263.5" font-size="32" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">N</text></g>
+                            <g class="map-building" id="b-Ñ" data-k="Ñ" tabindex="0" role="button" aria-label="Edificio Ñ"><rect class="shape" x="629" y="245" width="47" height="33" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="652.5" y="262.5" font-size="22" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">Ñ</text></g>
+                            <g class="map-building" id="b-S" data-k="S" tabindex="0" role="button" aria-label="Edificio S"><rect class="shape" x="755" y="242" width="83" height="25" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="796.5" y="255.5" font-size="20" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">S</text></g>
+                            <g class="map-building" id="b-F" data-k="F" tabindex="0" role="button" aria-label="Edificio F"><rect class="shape" x="914" y="252" width="117" height="24" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="972.5" y="265.0" font-size="20" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">F</text></g>
+                            <g class="map-building" id="b-T1" data-k="T1" tabindex="0" role="button" aria-label="Edificio T"><rect class="shape" x="1058" y="230" width="24" height="51" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="1070.0" y="256.5" font-size="22" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">T</text></g>
+                            <g class="map-building" id="b-T2" data-k="T2" tabindex="0" role="button" aria-label="Edificio T"><rect class="shape" x="1120" y="264" width="23" height="48" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="1131.5" y="289.0" font-size="22" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">T</text></g>
+                            <g class="map-building" id="b-Q" data-k="Q" tabindex="0" role="button" aria-label="Edificio Q"><rect class="shape" x="616" y="312" width="82" height="46" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="657.0" y="336.0" font-size="32" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">Q</text></g>
+                            <g class="map-building" id="b-L" data-k="L" tabindex="0" role="button" aria-label="Edificio L"><rect class="shape" x="787" y="293" width="42" height="110" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="808.0" y="349.0" font-size="32" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">L</text></g>
+                            <g class="map-building" id="b-H" data-k="H" tabindex="0" role="button" aria-label="Edificio H"><rect class="shape" x="889" y="305" width="29" height="79" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="903.5" y="345.5" font-size="26" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">H</text></g>
+                            <g class="map-building" id="b-C" data-k="C" tabindex="0" role="button" aria-label="Edificio C"><rect class="shape" x="1048" y="306" width="56" height="98" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="1076.0" y="356.0" font-size="34" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">C</text></g>
+                            <g class="map-building" id="b-J" data-k="J" tabindex="0" role="button" aria-label="Edificio J"><rect class="shape" x="866" y="396" width="76" height="29" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="904.0" y="411.5" font-size="22" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">J</text></g>
+                            <g class="map-building" id="b-O" data-k="O" tabindex="0" role="button" aria-label="Edificio O"><rect class="shape" x="592" y="418" width="59" height="49" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="621.5" y="443.5" font-size="30" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">O</text></g>
+                            <g class="map-building" id="b-R" data-k="R" tabindex="0" role="button" aria-label="Edificio R"><rect class="shape" x="687" y="414" width="55" height="125" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="714.5" y="477.5" font-size="32" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">R</text></g>
+                            <g class="map-building" id="b-X" data-k="X" tabindex="0" role="button" aria-label="Edificio X"><rect class="shape" x="409" y="423" width="71" height="85" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="444.5" y="466.5" font-size="34" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">X</text></g>
+                            <g class="map-building" id="b-Z" data-k="Z" tabindex="0" role="button" aria-label="Edificio Z"><rect class="shape" x="233" y="409" width="76" height="42" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="271.0" y="431.0" font-size="28" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">Z</text></g>
+                            <g class="map-building" id="b-I" data-k="I" tabindex="0" role="button" aria-label="Edificio I"><rect class="shape" x="148" y="444" width="33" height="83" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="164.5" y="486.5" font-size="28" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">I</text></g>
+                            <g class="map-building" id="b-M" data-k="M" tabindex="0" role="button" aria-label="Edificio M"><rect class="shape" x="778" y="463" width="37" height="135" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="796.5" y="531.5" font-size="32" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">M</text></g>
+                            <g class="map-building" id="b-K" data-k="K" tabindex="0" role="button" aria-label="Edificio K"><rect class="shape" x="843" y="463" width="35" height="142" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="860.5" y="535.0" font-size="32" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">K</text></g>
+                            <g class="map-building" id="b-U" data-k="U" tabindex="0" role="button" aria-label="Edificio U"><rect class="shape" x="1099" y="576" width="20" height="22" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="1109.0" y="588.0" font-size="16" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">U</text></g>
+                            <g class="map-building" id="b-V" data-k="V" tabindex="0" role="button" aria-label="Edificio V"><rect class="shape" x="1143" y="574" width="22" height="36" rx="3" fill="#1F5FA8" stroke="#133F75" stroke-width="1.8"/><text x="1154.0" y="593.0" font-size="20" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">V</text></g>
+                            <g class="map-building" id="b-B" data-k="B" tabindex="0" role="button" aria-label="Edificio B"><rect class="shape" x="1038" y="474" width="100" height="81" rx="3" fill="#12305A" stroke="#0A1D38" stroke-width="1.8"/><text x="1088" y="501" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">Edificio</text><text x="1088" y="534" font-size="32" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">B</text></g>
+                            <g class="map-building" id="b-A" data-k="A" tabindex="0" role="button" aria-label="Edificio A"><rect class="shape" x="1033" y="570" width="54" height="67" rx="3" fill="#12305A" stroke="#0A1D38" stroke-width="1.8"/><text x="1060" y="591" font-size="12.5" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">Edificio</text><text x="1060" y="619" font-size="30" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">A</text></g>
+                            <g class="map-building" id="b-acceso" data-k="acceso" tabindex="0" role="button" aria-label="Acceso"><rect class="shape" x="924" y="570" width="58" height="64" rx="3" fill="#12305A" stroke="#0A1D38" stroke-width="1.8"/><text x="953" y="602" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">Acceso</text></g>
+                            <g class="map-building" id="b-ittla" data-k="ittla" tabindex="0" role="button" aria-label="Atrio ITTLA"><ellipse class="shape" cx="954" cy="505" rx="33" ry="42" fill="#12305A" stroke="#0A1D38" stroke-width="1.8"/><text x="954" y="506" font-size="21" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 954 506)" letter-spacing="1">ITTLA</text></g>
+                        </g>
+                        <g class="map-building is-origin" id="b-entrada" data-k="entrada" tabindex="0" role="button" aria-label="Entrada Principal">
+                            <rect class="ring" x="905" y="660" width="188" height="78" rx="10" fill="rgba(16,185,129,.06)" stroke="#10b981" stroke-width="2" stroke-dasharray="6 4"/>
+                            <g fill="#1B2A3A"><rect x="995.5" y="684" width="3" height="16"/><polygon points="997,672 989,686 1005,686"/></g>
+                            <text x="999" y="724" font-size="20" font-weight="600" fill="#1B2A3A" text-anchor="middle">Entrada Principal</text>
+                        </g>
+                        <g id="route-group">
+                            <path id="route-bg" class="route-path-bg" d=""></path>
+                            <path id="route-line" class="route-path-active" d=""></path>
+                            <circle id="pin-origin" cx="997" cy="664" r="10" fill="#10b981" stroke="#fff" stroke-width="3" style="display:none"/>
+                            <circle id="pin-dest" cx="0" cy="0" r="11" fill="#ef4444" stroke="#fff" stroke-width="3" class="route-pin" style="display:none"/>
+                        </g>
+                        <text x="1002" y="64" font-size="35" font-weight="800" fill="#12305A" textLength="345" lengthAdjust="spacingAndGlyphs">MAPA DEL CAMPUS</text>
+                        <text x="1002" y="98" font-size="25" font-weight="400" fill="#3B4A5C" textLength="346" lengthAdjust="spacingAndGlyphs">CROQUIS DE LA ESCUELA</text>
+                        <rect x="1002" y="108" width="346" height="2.5" fill="#1F5FA8"/>
+                        <g transform="translate(961,76)"><circle r="27" fill="none" stroke="#B8506A" stroke-width="1.2" opacity=".55"/><polygon points="0,-26 5,-5 0,0 -5,-5" fill="#B8506A"/><polygon points="0,26 5,5 0,0 -5,5" fill="#D9A3B1"/><polygon points="26,0 5,5 0,0 5,-5" fill="#D9A3B1"/><polygon points="-26,0 -5,5 0,0 -5,-5" fill="#D9A3B1"/><circle r="2.6" fill="#fff" stroke="#B8506A" stroke-width="1"/></g>
+                        <text x="961" y="40" font-size="14" font-weight="700" fill="#12305A" text-anchor="middle">N</text>
+                        <rect x="1126" y="128" width="26" height="18" rx="2" fill="#1F5FA8" stroke="#133F75" stroke-width="1.4"/>
+                        <text x="1164" y="138" font-size="19" font-weight="500" fill="#1B2A3A" dominant-baseline="central">Edificios</text>
+                        <rect x="1126" y="160" width="26" height="18" rx="2" fill="#D9D3C3" stroke="#B9B2A0" stroke-width="1.2"/>
+                        <text x="1164" y="170" font-size="19" font-weight="500" fill="#1B2A3A" dominant-baseline="central">Senderos Peatonales</text>
+                    </svg>
+                </div>
+                <div class="map-tools" role="group" aria-label="Zoom del mapa">
+                    <button type="button" onclick="zoomMapa(1.4)" aria-label="Acercar">+</button>
+                    <button type="button" onclick="zoomMapa(0.7)" aria-label="Alejar">−</button>
+                    <button type="button" onclick="zoomMapa(0)" aria-label="Tamaño normal">1:1</button>
+                </div>
+                <p class="map-hint">Toca un edificio para ver su ruta desde la Entrada Principal. Usa + / − o pellizca para acercar, y arrastra para moverte por el mapa.</p>
+            </div>
+
+            <!-- Panel de Información de Ruta y Edificio -->
+            <div class="mapa-card-detail">
+                <span class="badge" id="map-badge">CAMPUS ITTLA</span>
+                <h3 id="map-info-title">Plano General</h3>
+                <p class="desc" id="map-info-desc">Selecciona cualquier salón en tu horario o edificio en el croquis para ver la ruta guiada desde la Entrada Principal.</p>
+                
+                <div class="info-point-box">
+                    <p style="font-size: 0.75rem; color: #94a3b8; font-weight: bold; letter-spacing: 1px; margin-bottom: 4px;">UBICACIÓN</p>
+                    <p id="map-info-detail" style="font-size: 0.95rem; font-weight: 500;">Av. Instituto Tecnológico s/n, Col. La Comunidad, Tlalnepantla de Baz.</p>
+                </div>
+
+                <div id="route-steps-container" style="display: none; margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem;">
+                    <p style="font-size: 0.8rem; color: #60a5fa; font-weight: bold; letter-spacing: 1px; margin-bottom: 8px;">🚶 RUTA PASO A PASO</p>
+                    <div id="route-instructions" style="font-size: 0.9rem; line-height: 1.6; color: #e2e8f0;"></div>
+                    <button onclick="limpiarRuta()" class="btn-dark" style="background: rgba(255,255,255,0.1); width: 100%; margin-top: 1.2rem; font-size: 0.85rem; border-radius: 6px; padding: 0.6rem;">
+                        ✕ Limpiar selección
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div>
+            <p style="color: var(--accent-blue); font-weight: bold; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 1rem;">■ LLEVA LA GUÍA CONTIGO</p>
+            <h2 class="footer-title">Escanea.<br><span class="serif-italic">Guarda.</span><br>Resuelve.</h2>
+            <a href="#" id="btn-copiar" class="btn-dark" style="background: white; color: var(--bg-dark);" onclick="copiarEnlace(event)">Copiar enlace 📋</a>
+            <p style="margin-top: 3rem; font-size: 0.8rem; color: #64748b;">CAMPUS QR ↗<br>Una guía interactiva e independiente para orientarte en tus clases y trámites</p>
+        </div>
+        <div class="qr-demo">
+            <p style="font-size: 0.7rem; letter-spacing: 1px; margin-bottom: 10px;">ACCESO RÁPIDO</p>
+            <div id="qr-box"><svg viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="Código QR para abrir la guía"><rect width="41" height="41" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM24 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM35 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM18 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM36 15h1v1h-1zM5 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM29 16h1v1h-1zM33 16h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM29 17h1v1h-1zM34 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM5 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM33 18h1v1h-1zM35 18h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM16 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM36 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM34 22h1v1h-1zM35 22h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM35 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM26 24h1v1h-1zM29 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM36 24h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM30 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM25 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM33 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM9 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM4 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM33 28h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM15 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM14 33h1v1h-1zM15 33h1v1h-1zM17 33h1v1h-1zM19 33h1v1h-1zM20 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM32 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM16 34h1v1h-1zM21 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM27 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM15 35h1v1h-1zM16 35h1v1h-1zM17 35h1v1h-1zM20 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM28 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM14 36h1v1h-1zM15 36h1v1h-1zM16 36h1v1h-1zM17 36h1v1h-1zM18 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM23 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM30 36h1v1h-1zM31 36h1v1h-1zM33 36h1v1h-1zM35 36h1v1h-1z" fill="#000"/></svg></div>
+            <p class="qr-url">https://claude.ai/artifact/KzAYmsSy82sZZjKpPThMgi</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
